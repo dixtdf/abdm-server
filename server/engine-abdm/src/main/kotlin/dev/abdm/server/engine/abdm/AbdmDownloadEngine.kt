@@ -197,6 +197,7 @@ class AbdmDownloadEngine(
     private val trackers = ConcurrentHashMap<Long, RateTracker>()
     private val partTrackers = ConcurrentHashMap<String, RateTracker>()
     private val published = ConcurrentHashMap<Long, DownloadState>()
+    private val publishedParts = ConcurrentHashMap<Long, List<PartProgress>>()
     private var ticker: Job? = null
 
     override fun events(): SharedFlow<EngineEvent> = _events.asSharedFlow()
@@ -320,6 +321,7 @@ class AbdmDownloadEngine(
         manager.deleteDownload(numeric, { deleteFile }, RemovedBy(User))
         trackers.remove(numeric)
         published.remove(numeric)
+        publishedParts.remove(numeric)
         repository?.delete(id)
         emit(EngineEvent.Removed(id, deleteFile))
     }
@@ -385,6 +387,9 @@ class AbdmDownloadEngine(
     private suspend fun publish() {
         for (item in manager.getDownloadList()) {
             val snapshot = snapshotOf(item)
+            // Always keep the per-connection table in sync with the byte counters;
+            // the details drawer relies on these frames to stay live.
+            publishParts(item.id, snapshot.parts)
             val previous = published[item.id]
             if (previous != snapshot.state) {
                 published[item.id] = snapshot.state
@@ -396,12 +401,25 @@ class AbdmDownloadEngine(
         }
     }
 
+    /**
+     * Pushes the per-connection table whenever it changes. The details drawer renders
+     * these rows directly, so a running transfer keeps updating instead of showing the
+     * snapshot taken when the drawer was opened.
+     */
+    private fun publishParts(id: Long, parts: List<PartProgress>) {
+        val previous = publishedParts.put(id, parts)
+        if (previous != parts) {
+            emit(EngineEvent.PartsUpdated(id.toString(), parts))
+        }
+    }
+
     private suspend fun publishState(id: Long) {
         val item = manager.getDownloadList().find { it.id == id } ?: return
         val snapshot = snapshotOf(item)
         val previous = published[id]
         published[id] = snapshot.state
         emit(EngineEvent.StateChanged(snapshot, previous ?: DownloadState.QUEUED, snapshot.error))
+        publishParts(id, snapshot.parts)
         syncRepository(item)
     }
 
@@ -413,7 +431,7 @@ class AbdmDownloadEngine(
             // Upstream drops the job once the file is finished, so fall back to the item.
             downloaded = item.contentLength.takeIf { it > 0 } ?: 0L
         }
-        val parts = upstreamParts(item, state)
+        val parts = upstreamParts(item, state, job)
         val tracker = trackers.computeIfAbsent(item.id) { RateTracker() }
         tracker.update(downloaded)
         val speed = if (state.isActive) tracker.rate() else 0L
@@ -448,10 +466,16 @@ class AbdmDownloadEngine(
             hls = item is HLSDownloadItem,
             speedLimit = item.speedLimit,
             checksum = item.fileChecksum,
-            error = job?.status?.value?.let { status ->
-                (status as? DownloadJobStatus.Canceled)?.e?.let { throwable ->
-                    EngineError(EngineErrorCode.NETWORK, emptyMap(), throwable.message)
-                }
+            // A pause is implemented upstream as a cancellation of the running job, so
+            // only a task that really failed may surface an error; otherwise the stale
+            // cancellation reason was reported as a NETWORK error after pausing.
+            error = if (state == DownloadState.FAILED) {
+                job?.status?.value
+                    ?.let { it as? DownloadJobStatus.Canceled }
+                    ?.e
+                    ?.let { throwable -> EngineError(EngineErrorCode.NETWORK, emptyMap(), throwable.message) }
+            } else {
+                null
             },
             createdAt = item.dateAdded,
             startedAt = item.startTime,
@@ -467,10 +491,22 @@ class AbdmDownloadEngine(
      * so the adapter can report exactly the rows the desktop client shows - same ranges,
      * same status, same downloaded/total pair - without touching upstream internals.
      */
-    private suspend fun upstreamParts(item: IDownloadItem, state: DownloadState): List<PartProgress> {
-        val stored = runCatching { manager.partListDb.getParts(item.id) }.getOrNull()
-        val ranged = stored as? RangedParts ?: return emptyList()
-        return ranged.list.mapIndexed { position, part ->
+    private suspend fun upstreamParts(
+        item: IDownloadItem,
+        state: DownloadState,
+        job: DownloadJob?,
+    ): List<PartProgress> {
+        // While a job is live, its in-memory part table is the source of truth: the
+        // persisted copy is only written on checkpoints, which made the table look
+        // frozen while downloading. Fall back to disk for tasks without a job.
+        val live = (job as? HttpDownloadJob)?.getParts()
+        val persisted = if (live == null) {
+            (runCatching { manager.partListDb.getParts(item.id) }.getOrNull() as? RangedParts)?.list
+        } else {
+            null
+        }
+        val ranged = live ?: persisted ?: return emptyList()
+        return ranged.mapIndexed { position, part ->
             val downloaded = part.howMuchProceed()
             val total = part.partLength ?: 0L
             val partState = when {

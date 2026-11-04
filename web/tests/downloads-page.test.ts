@@ -135,17 +135,20 @@ describe('download selection', () => {
     wrapper.unmount()
   })
 
-  it('uses Explorer-like row clicks for anchor, range, and Ctrl toggle', async () => {
+  it('opens details on a plain row click and keeps modifier clicks for selection', async () => {
     const { wrapper, ui } = setup()
     const rows = wrapper.findAll('[data-task-id]')
     await rows[0]!.trigger('click')
     expect(selected(wrapper)).toEqual([true, false, false])
-    expect(ui.selectedTaskId).toBeNull()
+    expect(ui.selectedTaskId).toBe('a')
 
     await rows[2]!.trigger('click', { shiftKey: true })
     expect(selected(wrapper)).toEqual([true, true, true])
+    expect(ui.selectedTaskId).toBe('a')
+
     await rows[1]!.trigger('click', { ctrlKey: true })
     expect(selected(wrapper)).toEqual([true, false, true])
+    expect(ui.selectedTaskId).toBe('a')
 
     await rows[2]!.trigger('dblclick')
     expect(ui.selectedTaskId).toBe('c')

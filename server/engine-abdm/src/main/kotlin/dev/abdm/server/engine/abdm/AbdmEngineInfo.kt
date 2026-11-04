@@ -11,9 +11,9 @@ import java.nio.file.Path
  */
 object AbdmEngineInfo {
     const val UPSTREAM_NAME = "AB Download Manager"
-    const val UPSTREAM_VERSION = "1.10.4"
-    const val UPSTREAM_COMMIT = "afc57634b3c121c6415213242b2b600cccc6fd6e"
-    const val UPSTREAM_SHORT_COMMIT = "afc5763"
+    const val UPSTREAM_VERSION = "1.11.4"
+    const val UPSTREAM_COMMIT = "b1d067c9b3c2f069c3b75fae631da9bd1793191e"
+    const val UPSTREAM_SHORT_COMMIT = "b1d067c"
     const val ENGINE_NAME = "abdm"
     const val ENGINE_VERSION = UPSTREAM_VERSION
 

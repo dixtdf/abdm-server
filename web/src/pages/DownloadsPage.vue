@@ -165,11 +165,15 @@ function onClickCapture(event: MouseEvent): void {
     event.stopPropagation()
     selectRange(id, event.ctrlKey || event.metaKey)
   } else if (!target.closest('.download__select-control')) {
-    const next = event.ctrlKey || event.metaKey ? new Set(selectedIds.value) : new Set<string>()
+    const modifier = event.ctrlKey || event.metaKey
+    const next = modifier ? new Set(selectedIds.value) : new Set<string>()
     if (next.has(id)) next.delete(id)
     else next.add(id)
     selectedIds.value = next
     selectionAnchor = id
+    // A plain click on a row/card is the primary action: open its details. Modifier
+    // clicks only adjust the selection, so multi-select keeps working.
+    if (!modifier) ui.selectTask(id)
   }
 }
 

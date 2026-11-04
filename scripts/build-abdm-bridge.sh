@@ -24,7 +24,7 @@ if [ ! -d "$SUBMODULE_DIR/downloader/core" ]; then
 fi
 
 PINNED_COMMIT="$(git -C "$SUBMODULE_DIR" rev-parse HEAD)"
-EXPECTED_COMMIT="$(sed -n 's/^UPSTREAM_COMMIT=//p' "$ROOT_DIR/docs/upstream.md" | head -n 1)"
+EXPECTED_COMMIT="$(sed -n 's/^UPSTREAM_COMMIT=//p' "$ROOT_DIR/docs/upstream.md" | head -n 1 | tr -d '\r')"
 if [ -z "$EXPECTED_COMMIT" ] || [ "$PINNED_COMMIT" != "$EXPECTED_COMMIT" ]; then
   echo "[abdm-bridge] error: submodule HEAD $PINNED_COMMIT does not match pinned tag commit $EXPECTED_COMMIT" >&2
   exit 1

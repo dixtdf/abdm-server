@@ -4,13 +4,13 @@
 
 A self-hosted download manager: one JVM process that serves both the REST/WebSocket API
 and a bundled web UI. It is built for LAN-first deployments and uses pinned AB Download
-Manager v1.10.4 as its only download engine.
+Manager v1.11.4 as its only download engine.
 
 - Version: `1.0.2`
 - Repository: <https://github.com/dixtdf/abdm-server>
 - License: [Apache-2.0](LICENSE)
 - Upstream engine: [AB Download Manager](https://github.com/amir1376/ab-download-manager)
-  `v1.10.4` (git submodule, pinned commit — see [docs/upstream.md](docs/upstream.md))
+  `v1.11.4` (git submodule, pinned commit — see [docs/upstream.md](docs/upstream.md))
 
 ---
 
@@ -267,8 +267,8 @@ Layering, the threading/coroutine model and the restart-recovery flow are descri
 
 ## Upstream engine and submodule
 
-- Pinned to `AB Download Manager v1.10.4`, commit
-  `afc57634b3c121c6415213242b2b600cccc6fd6e`.
+- Pinned to `AB Download Manager v1.11.4`, commit
+  `b1d067c9b3c2f069c3b75fae631da9bd1793191e`.
 - Every build compiles against the pinned upstream
   runtime jars exported to `third_party/abdm-dist/` by `scripts/build-abdm-bridge.sh`.
   The export needs an Android SDK and targets Java 17.
@@ -295,7 +295,7 @@ scripts/build-release.sh       # build frontend + fat jar, write dist/SHA256SUMS
 Backend:
 
 ```bash
-git submodule update --init third_party/ab-download-manager              # pinned v1.10.4
+git submodule update --init third_party/ab-download-manager              # pinned v1.11.4
 bash scripts/build-abdm-bridge.sh                                        # export Java 17 runtime
 ./gradlew build                                                         # ABDM build + compatibility tests
 ./gradlew :server:engine-abdm:test                                       # AbdmCompatibilityTest

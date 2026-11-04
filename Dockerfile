@@ -9,7 +9,7 @@
 # Build:
 #   docker build -t abdm-server:local .
 #
-# The default image uses the pinned AB Download Manager v1.10.4 bridge.
+# The default image uses the pinned AB Download Manager v1.11.4 bridge.
 # Run scripts/build-abdm-bridge.sh before docker build. The exported JVM 17
 # jars enter this build context; upstream sources and Android SDK do not.
 #

@@ -3,14 +3,14 @@
 **简体中文** | [English](README_en.md)
 
 自托管的下载管理器：一个 JVM 进程同时提供 REST/WebSocket API 与打包好的 Web 界面，
-面向局域网（LAN-first）部署，使用固定在 v1.10.4 的 AB Download Manager
+面向局域网（LAN-first）部署，使用固定在 v1.11.4 的 AB Download Manager
 作为唯一下载引擎。
 
 - 版本：`1.0.2`
 - 仓库：<https://github.com/dixtdf/abdm-server>
 - 许可证：[Apache-2.0](LICENSE)
 - 上游引擎：[AB Download Manager](https://github.com/amir1376/ab-download-manager)
-  `v1.10.4`（子模块，固定 commit，见 [docs/upstream.md](docs/upstream.md)）
+  `v1.11.4`（子模块，固定 commit，见 [docs/upstream.md](docs/upstream.md)）
 
 ---
 
@@ -119,7 +119,7 @@
 前置条件：JDK 17、Node 22+。默认 ABDM 构建还需要 Android SDK，以及先运行
 `git submodule update --init third_party/ab-download-manager` 和
 `bash scripts/build-abdm-bridge.sh` 导出上游运行时。导出脚本通过构建参数将
-v1.10.4 编译成 Java 17 字节码，无需修改子模块源码。
+v1.11.4 编译成 Java 17 字节码，无需修改子模块源码。
 
 后端（默认 `abdm` 引擎，端口 6868）：
 
@@ -252,8 +252,8 @@ docs/               api.md / architecture.md / i18n.md / upstream.md
 
 ## 上游引擎与子模块 Upstream
 
-- 固定 `AB Download Manager v1.10.4`，commit `afc57634b3c121c6415213242b2b600cccc6fd6e`。
-- 所有构建使用脚本导出的 v1.10.4 上游运行时 JAR；
+- 固定 `AB Download Manager v1.11.4`，commit `b1d067c9b3c2f069c3b75fae631da9bd1793191e`。
+- 所有构建使用脚本导出的 v1.11.4 上游运行时 JAR；
   导出需要 Android SDK，使用构建参数目标 Java 17。
 - `third_party/ab-download-manager` **永远不修改**；所有适配代码都在 `server/engine-abdm/`。
 - 升级流程、兼容性检查清单见 [docs/upstream.md](docs/upstream.md)。
@@ -277,7 +277,7 @@ scripts/build-release.sh       # 构建前端 + fat jar，生成 dist/SHA256SUMS
 后端：
 
 ```bash
-git submodule update --init third_party/ab-download-manager              # 固定 v1.10.4
+git submodule update --init third_party/ab-download-manager              # 固定 v1.11.4
 bash scripts/build-abdm-bridge.sh                                        # 导出 Java 17 上游运行时
 ./gradlew build                                                         # 含 ABDM 兼容性测试
 ./gradlew :server:engine-abdm:test                                       # AbdmCompatibilityTest

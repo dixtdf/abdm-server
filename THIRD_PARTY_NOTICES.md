@@ -15,7 +15,7 @@ download core, the part/segment model and the connections table of this project
 follow their work, and `server/engine-abdm/` reuses their runtime directly.
 - How it is used: consumed as a git submodule at
   `third_party/ab-download-manager`, pinned to commit
-  `afc57634b3c121c6415213242b2b600cccc6fd6e` (release line `v1.10.4`). The
+  `b1d067c9b3c2f069c3b75fae631da9bd1793191e` (release line `v1.11.4`). The
   adapter (`server/engine-abdm/`) compiles against an exported slice of the
   upstream desktop runtime (`core-desktop.jar`, `utils-desktop.jar`,
   `platform-desktop.jar` and their transitive dependencies) produced by

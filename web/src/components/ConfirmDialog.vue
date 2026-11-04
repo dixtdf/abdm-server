@@ -120,7 +120,9 @@ function onConfirm(): void {
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  /* Must stay above the details drawer (z-index 70) so a delete confirmation opened
+     from the drawer is never rendered behind it. */
+  z-index: 80;
   display: flex;
   align-items: center;
   justify-content: center;

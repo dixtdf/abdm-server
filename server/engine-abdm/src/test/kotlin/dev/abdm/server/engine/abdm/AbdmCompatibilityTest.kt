@@ -63,13 +63,13 @@ class AbdmCompatibilityTest {
 
     @Test
     fun `the adapter is linked against the pinned upstream`() {
-        assertEquals("1.10.4", AbdmEngineInfo.UPSTREAM_VERSION)
-        assertEquals("afc57634b3c121c6415213242b2b600cccc6fd6e", AbdmEngineInfo.UPSTREAM_COMMIT)
+        assertEquals("1.11.4", AbdmEngineInfo.UPSTREAM_VERSION)
+        assertEquals("b1d067c9b3c2f069c3b75fae631da9bd1793191e", AbdmEngineInfo.UPSTREAM_COMMIT)
         val descriptor = AbdmEngineFactory.descriptor()
         assertEquals("abdm", descriptor.name)
         assertEquals("AB Download Manager", descriptor.upstreamName)
         assertEquals(AbdmEngineInfo.UPSTREAM_VERSION, descriptor.upstreamVersion)
-        assertEquals("afc5763", descriptor.upstreamCommit)
+        assertEquals("b1d067c", descriptor.upstreamCommit)
         assertTrue(EngineCapability.DYNAMIC_CONNECTIONS in descriptor.capabilities)
     }
 
