@@ -135,12 +135,16 @@ describe('download selection', () => {
     wrapper.unmount()
   })
 
-  it('opens details on a plain row click and keeps modifier clicks for selection', async () => {
+  it('opens details on a plain row click without selecting, keeping modifier clicks for selection', async () => {
     const { wrapper, ui } = setup()
     const rows = wrapper.findAll('[data-task-id]')
     await rows[0]!.trigger('click')
-    expect(selected(wrapper)).toEqual([true, false, false])
+    expect(selected(wrapper)).toEqual([false, false, false])
     expect(ui.selectedTaskId).toBe('a')
+
+    // Only the checkbox actually selects the row.
+    await wrapper.find('.download__select-control').trigger('click')
+    expect(selected(wrapper)).toEqual([true, false, false])
 
     await rows[2]!.trigger('click', { shiftKey: true })
     expect(selected(wrapper)).toEqual([true, true, true])

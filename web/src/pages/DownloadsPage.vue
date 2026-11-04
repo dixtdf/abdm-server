@@ -166,14 +166,17 @@ function onClickCapture(event: MouseEvent): void {
     selectRange(id, event.ctrlKey || event.metaKey)
   } else if (!target.closest('.download__select-control')) {
     const modifier = event.ctrlKey || event.metaKey
-    const next = modifier ? new Set(selectedIds.value) : new Set<string>()
+    selectionAnchor = id
+    if (!modifier) {
+      // A plain click only opens the details; the checkbox (and drag/marquee)
+      // is what changes the selection.
+      ui.selectTask(id)
+      return
+    }
+    const next = new Set(selectedIds.value)
     if (next.has(id)) next.delete(id)
     else next.add(id)
     selectedIds.value = next
-    selectionAnchor = id
-    // A plain click on a row/card is the primary action: open its details. Modifier
-    // clicks only adjust the selection, so multi-select keeps working.
-    if (!modifier) ui.selectTask(id)
   }
 }
 
