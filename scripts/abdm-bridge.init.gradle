@@ -51,7 +51,10 @@ gradle.projectsEvaluated { g ->
             "kotlin-reflect-*.jar",
             "annotations-*.jar",
             "kotlinx-coroutines-*.jar",
-            "kotlinx-serialization-*.jar"
+            "kotlinx-serialization-*.jar",
+            // The server owns its logging API as well; upstream 1.11.x started
+            // exporting it, which made distTar fail on a duplicate slf4j entry.
+            "slf4j-api-*.jar"
         )
         task.doLast {
             def count = distDir.listFiles()?.length ?: 0
