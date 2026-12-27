@@ -1,10 +1,10 @@
 [versions]
-project = "1.0.3"
+project = "1.0.4"
 # Kept in sync with the pinned AB Download Manager upstream (third_party/ab-download-manager):
-# the bridge classes are compiled against 2.4.10 / 1.11.0, so the server uses the same runtime.
-kotlin = "2.4.10"
+# the bridge classes are compiled against 2.5.0 / 1.13.0, so the server uses the same runtime.
+kotlin = "2.5.0"
 coroutines = "1.11.0"
-serialization = "1.11.0"
+serialization = "1.13.0"
 ktor = "3.2.3"
 sqlite = "3.45.1.0"
 slf4j = "2.0.13"

@@ -15,7 +15,7 @@ download core, the part/segment model and the connections table of this project
 follow their work, and `server/engine-abdm/` reuses their runtime directly.
 - How it is used: consumed as a git submodule at
   `third_party/ab-download-manager`, pinned to commit
-  `b1d067c9b3c2f069c3b75fae631da9bd1793191e` (release line `v1.11.4`). The
+  `361e8d2543b31722664b2d3c5b886367ab8e0b29` (release line `v1.12.0`). The
   adapter (`server/engine-abdm/`) compiles against an exported slice of the
   upstream desktop runtime (`core-desktop.jar`, `utils-desktop.jar`,
   `platform-desktop.jar` and their transitive dependencies) produced by
@@ -43,7 +43,7 @@ follow their work, and `server/engine-abdm/` reuses their runtime directly.
 | Node.js (build/runtime stage only) | https://nodejs.org/ | MIT | frontend build toolchain |
 
 The container image is built `FROM node:22-alpine` (web stage),
-`gradle:8.13-jdk17` (builder stage) and `eclipse-temurin:17-jre-jammy`
+`gradle:8.14-jdk17` (builder stage) and `eclipse-temurin:17-jre-jammy`
 (runtime stage). Those base images carry their own licenses and notices; the
 runtime image contains only `eclipse-temurin`, `curl`/`ca-certificates` from the
 Ubuntu archive, the fat jar and the compiled frontend.

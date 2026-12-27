@@ -14,7 +14,7 @@
 //
 // Written in Groovy on purpose: init scripts are evaluated very early and the
 // dynamic typing keeps this working across Gradle/Kotlin plugin versions (the
-// upstream build runs on Gradle 9.x, this project on 8.13). The closure is also
+// upstream build runs on Gradle 9.x, this project on 8.14). The closure is also
 // invoked for every *included* build, hence the parent guard.
 // ---------------------------------------------------------------------------
 

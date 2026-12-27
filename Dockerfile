@@ -3,13 +3,13 @@
 # abdm-server — reproducible multi-stage image
 #
 #   Stage 1  web      node:22-alpine            -> /web/dist (Vue 3 + Vite)
-#   Stage 2  builder  gradle:8.13-jdk17         -> abdm-server-<version>-all.jar
+#   Stage 2  builder  gradle:8.14-jdk17         -> abdm-server-<version>-all.jar
 #   Stage 3  runtime  eclipse-temurin:17-jre-jammy -> the published image
 #
 # Build:
 #   docker build -t abdm-server:local .
 #
-# The default image uses the pinned AB Download Manager v1.11.4 bridge.
+# The default image uses the pinned AB Download Manager v1.12.0 bridge.
 # Run scripts/build-abdm-bridge.sh before docker build. The exported JVM 17
 # jars enter this build context; upstream sources and Android SDK do not.
 #
@@ -32,10 +32,9 @@ RUN npm ci
 COPY web/ ./
 
 # The i18n gate is `node ../scripts/check-i18n.mjs`, and that script reads the
-# error-code catalogue from `docs/api.md` - both live outside web/, so copy exactly
-# those two paths into the stage (.dockerignore re-includes docs/api.md for this).
+# error-code catalogue from docs/api.md. Settings also embeds the AI guide.
 COPY scripts/check-i18n.mjs /scripts/check-i18n.mjs
-COPY docs/api.md /docs/api.md
+COPY docs/api.md docs/ai-download.md /docs/
 
 # i18n:check is the gate that every error code exists in every locale file.
 RUN npm run i18n:check \
@@ -45,7 +44,7 @@ RUN npm run i18n:check \
 # ---------------------------------------------------------------------------
 # Stage 2 — builder: fat jar through the Gradle wrapper, no daemon.
 # ---------------------------------------------------------------------------
-FROM gradle:8.13-jdk17 AS builder
+FROM gradle:8.14-jdk17 AS builder
 
 # The official gradle image drops to an unprivileged `gradle` user, which cannot
 # write the root-owned /build layer or its Gradle cache. This stage is throwaway

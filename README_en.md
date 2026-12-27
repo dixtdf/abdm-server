@@ -4,18 +4,19 @@
 
 A self-hosted download manager: one JVM process that serves both the REST/WebSocket API
 and a bundled web UI. It is built for LAN-first deployments and uses pinned AB Download
-Manager v1.11.4 as its only download engine.
+Manager v1.12.0 as its only download engine.
 
-- Version: `1.0.3`
+- Version: `1.0.4`
 - Repository: <https://github.com/dixtdf/abdm-server>
 - License: [Apache-2.0](LICENSE)
 - Upstream engine: [AB Download Manager](https://github.com/amir1376/ab-download-manager)
-  `v1.11.4` (git submodule, pinned commit — see [docs/upstream.md](docs/upstream.md))
+  `v1.12.0` (git submodule, pinned commit — see [docs/upstream.md](docs/upstream.md))
 
 ---
 
 ## Features
 
+- **AI download API**: Copy the [guide](docs/ai-download.md) from Settings → AI download API. The browser fills in `location` with the current scheme, IP or hostname, and port. Check connectivity from the AI client and supply any token separately.
 - **Segmented downloads with 1–256 connections per task**: upstream ABDM owns
   part allocation, connection changes and resuming.
 - **Queue and concurrency control**: `maxConcurrentDownloads` caps parallel downloads;
@@ -86,7 +87,7 @@ Manager v1.11.4 as its only download engine.
 
    ```dotenv
    IMAGE_OWNER=dixtdf        # or your own fork
-   IMAGE_TAG=latest          # or edge / 1.0.3
+   IMAGE_TAG=latest          # or edge / 1.0.4
    DOWNLOAD_HOST_PATH=/mnt/downloads
    AUTH_MODE=none            # or token
    AUTH_TOKEN=               # required when AUTH_MODE=token
@@ -110,7 +111,7 @@ Manager v1.11.4 as its only download engine.
 
    ```bash
    curl -fsS http://127.0.0.1:6868/api/v1/health
-   # {"status":"ok","uptimeSeconds":3,"version":"1.0.3","engine":"abdm"}
+   # {"status":"ok","uptimeSeconds":3,"version":"1.0.4","engine":"abdm"}
    ```
 
 4. Open `http://<LAN IP>:6868`.
@@ -267,8 +268,8 @@ Layering, the threading/coroutine model and the restart-recovery flow are descri
 
 ## Upstream engine and submodule
 
-- Pinned to `AB Download Manager v1.11.4`, commit
-  `b1d067c9b3c2f069c3b75fae631da9bd1793191e`.
+- Pinned to `AB Download Manager v1.12.0`, commit
+  `361e8d2543b31722664b2d3c5b886367ab8e0b29`.
 - Every build compiles against the pinned upstream
   runtime jars exported to `third_party/abdm-dist/` by `scripts/build-abdm-bridge.sh`.
   The export needs an Android SDK and targets Java 17.
@@ -295,7 +296,7 @@ scripts/build-release.sh       # build frontend + fat jar, write dist/SHA256SUMS
 Backend:
 
 ```bash
-git submodule update --init third_party/ab-download-manager              # pinned v1.11.4
+git submodule update --init third_party/ab-download-manager              # pinned v1.12.0
 bash scripts/build-abdm-bridge.sh                                        # export Java 17 runtime
 ./gradlew build                                                         # ABDM build + compatibility tests
 ./gradlew :server:engine-abdm:test                                       # AbdmCompatibilityTest
@@ -362,7 +363,7 @@ Release.
 
 | Input | Required | Default | Meaning |
 | --- | --- | --- | --- |
-| `version` | yes | – | Semantic version such as `1.0.3` (a leading `v` is accepted) |
+| `version` | yes | – | Semantic version such as `1.0.4` (a leading `v` is accepted) |
 | `ref` | yes | `main` | Branch, tag or commit to build and tag |
 | `prerelease` | no | `false` | Mark the GitHub Release as a pre-release |
 | `push_latest` | no | `true` | Also move the `:latest` image tag |
@@ -380,10 +381,10 @@ Release.
 Produced artifacts:
 
 ```text
-ghcr.io/dixtdf/abdm-server:1.0.3     # version
+ghcr.io/dixtdf/abdm-server:1.0.4     # version
 ghcr.io/dixtdf/abdm-server:0.2       # major.minor
 ghcr.io/dixtdf/abdm-server:latest    # when push_latest=true
-tag: v1.0.3 (on the commit ref points at)
+tag: v1.0.4 (on the commit ref points at)
 ```
 
 Two notes:
@@ -398,8 +399,8 @@ Two notes:
 To reproduce the version stamping locally:
 
 ```bash
-./gradlew -Pproject.version=1.0.3 :server:app:fatJar
-java -jar server/app/build/libs/abdm-server-*-all.jar --print-version   # -> 1.0.3
+./gradlew -Pproject.version=1.0.4 :server:app:fatJar
+java -jar server/app/build/libs/abdm-server-*-all.jar --print-version   # -> 1.0.4
 ```
 
 Bump the version (one command updates the Gradle catalog, the frontend
@@ -408,10 +409,10 @@ READMEs; everything else derives from those):
 
 ```powershell
 # show what would change, write nothing
-powershell -ExecutionPolicy Bypass -File scripts/set-version.ps1 1.0.3 -DryRun
+powershell -ExecutionPolicy Bypass -File scripts/set-version.ps1 1.0.4 -DryRun
 
 # apply, optionally commit / tag / push
-powershell -ExecutionPolicy Bypass -File scripts/set-version.ps1 v1.0.3 -Commit -Tag
+powershell -ExecutionPolicy Bypass -File scripts/set-version.ps1 v1.0.4 -Commit -Tag
 ```
 
 ---

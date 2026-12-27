@@ -10,9 +10,9 @@ Machine-readable — `scripts/check-abdm.sh` and `scripts/update-abdm.sh` read t
 lines, so keep the `KEY=value` shape exactly:
 
 ```
-UPSTREAM_VERSION=v1.11.4
-UPSTREAM_COMMIT=b1d067c9b3c2f069c3b75fae631da9bd1793191e
-UPSTREAM_PINNED_DATE=2026-11-04
+UPSTREAM_VERSION=v1.12.0
+UPSTREAM_COMMIT=361e8d2543b31722664b2d3c5b886367ab8e0b29
+UPSTREAM_PINNED_DATE=2026-12-27
 ```
 
 Human-readable:
@@ -21,9 +21,9 @@ Human-readable:
 | --- | --- |
 | Project | AB Download Manager |
 | URL | https://github.com/amir1376/ab-download-manager |
-| Release line | `v1.11.4` |
-| Pinned commit | `b1d067c9b3c2f069c3b75fae631da9bd1793191e` |
-| Pin recorded | 2026-11-04 (date this repository last moved the pin) |
+| Release line | `v1.12.0` |
+| Pinned commit | `361e8d2543b31722664b2d3c5b886367ab8e0b29` |
+| Pin recorded | 2026-12-27 (date this repository last moved the pin) |
 | License | Apache-2.0 |
 | Submodule path | `third_party/ab-download-manager` |
 

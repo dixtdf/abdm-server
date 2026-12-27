@@ -3,18 +3,20 @@
 **简体中文** | [English](README_en.md)
 
 自托管的下载管理器：一个 JVM 进程同时提供 REST/WebSocket API 与打包好的 Web 界面，
-面向局域网（LAN-first）部署，使用固定在 v1.11.4 的 AB Download Manager
+面向局域网（LAN-first）部署，使用固定在 v1.12.0 的 AB Download Manager
 作为唯一下载引擎。
 
-- 版本：`1.0.3`
+- 版本：`1.0.4`
 - 仓库：<https://github.com/dixtdf/abdm-server>
 - 许可证：[Apache-2.0](LICENSE)
 - 上游引擎：[AB Download Manager](https://github.com/amir1376/ab-download-manager)
-  `v1.11.4`（子模块，固定 commit，见 [docs/upstream.md](docs/upstream.md)）
+  `v1.12.0`（子模块，固定 commit，见 [docs/upstream.md](docs/upstream.md)）
 
 ---
 
 ## 功能特性 Features
+
+- **AI 下载接口**：在「设置 → AI 下载接口」复制[调用指南](docs/ai-download.md)，`location` 自动填入浏览器访问的协议、IP 或域名和端口。跨机器使用时请确认地址可达，令牌需单独提供。
 
 - **多连接分段下载**：单任务 1–256 连接；由上游 ABDM 管理分片、连接数调整与断点续传。
 - **任务队列与并发控制**：`maxConcurrentDownloads` 控制同时下载数，其余任务排队并报告
@@ -81,7 +83,7 @@
 
    ```dotenv
    IMAGE_OWNER=dixtdf        # 或你自己的 fork
-   IMAGE_TAG=latest          # 或 edge / 1.0.3
+   IMAGE_TAG=latest          # 或 edge / 1.0.4
    DOWNLOAD_HOST_PATH=/mnt/downloads
    AUTH_MODE=none            # 或 token
    AUTH_TOKEN=               # AUTH_MODE=token 时填写
@@ -105,7 +107,7 @@
 
    ```bash
    curl -fsS http://127.0.0.1:6868/api/v1/health
-   # {"status":"ok","uptimeSeconds":3,"version":"1.0.3","engine":"abdm"}
+   # {"status":"ok","uptimeSeconds":3,"version":"1.0.4","engine":"abdm"}
    ```
 
 4. 打开 `http://<局域网 IP>:6868`。
@@ -119,7 +121,7 @@
 前置条件：JDK 17、Node 22+。默认 ABDM 构建还需要 Android SDK，以及先运行
 `git submodule update --init third_party/ab-download-manager` 和
 `bash scripts/build-abdm-bridge.sh` 导出上游运行时。导出脚本通过构建参数将
-v1.11.4 编译成 Java 17 字节码，无需修改子模块源码。
+v1.12.0 编译成 Java 17 字节码，无需修改子模块源码。
 
 后端（默认 `abdm` 引擎，端口 6868）：
 
@@ -252,8 +254,8 @@ docs/               api.md / architecture.md / i18n.md / upstream.md
 
 ## 上游引擎与子模块 Upstream
 
-- 固定 `AB Download Manager v1.11.4`，commit `b1d067c9b3c2f069c3b75fae631da9bd1793191e`。
-- 所有构建使用脚本导出的 v1.11.4 上游运行时 JAR；
+- 固定 `AB Download Manager v1.12.0`，commit `361e8d2543b31722664b2d3c5b886367ab8e0b29`。
+- 所有构建使用脚本导出的 v1.12.0 上游运行时 JAR；
   导出需要 Android SDK，使用构建参数目标 Java 17。
 - `third_party/ab-download-manager` **永远不修改**；所有适配代码都在 `server/engine-abdm/`。
 - 升级流程、兼容性检查清单见 [docs/upstream.md](docs/upstream.md)。
@@ -277,7 +279,7 @@ scripts/build-release.sh       # 构建前端 + fat jar，生成 dist/SHA256SUMS
 后端：
 
 ```bash
-git submodule update --init third_party/ab-download-manager              # 固定 v1.11.4
+git submodule update --init third_party/ab-download-manager              # 固定 v1.12.0
 bash scripts/build-abdm-bridge.sh                                        # 导出 Java 17 上游运行时
 ./gradlew build                                                         # 含 ABDM 兼容性测试
 ./gradlew :server:engine-abdm:test                                       # AbdmCompatibilityTest
@@ -343,7 +345,7 @@ powershell -ExecutionPolicy Bypass -File scripts/acceptance-test.ps1 -FileSizeMb
 
 | 输入 | 必填 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `version` | 是 | – | 语义化版本，如 `1.0.3`（允许写成 `v1.0.3`） |
+| `version` | 是 | – | 语义化版本，如 `1.0.4`（允许写成 `v1.0.4`） |
 | `ref` | 是 | `main` | 要构建并打 tag 的分支 / tag / commit |
 | `prerelease` | 否 | `false` | 标记为预发布 |
 | `push_latest` | 否 | `true` | 是否同时移动 `:latest` 镜像标签 |
@@ -358,24 +360,24 @@ powershell -ExecutionPolicy Bypass -File scripts/acceptance-test.ps1 -FileSizeMb
 产物：
 
 ```text
-ghcr.io/dixtdf/abdm-server:1.0.3     # 版本
+ghcr.io/dixtdf/abdm-server:1.0.4     # 版本
 ghcr.io/dixtdf/abdm-server:0.2       # major.minor
 ghcr.io/dixtdf/abdm-server:latest    # push_latest=true 时
-tag: v1.0.3（打在 ref 指向的提交上）
+tag: v1.0.4（打在 ref 指向的提交上）
 ```
 
 两点说明：
 
 1. tag 是**最后一步**创建的——验证或镜像构建失败不会留下半成品 tag。
 2. 镜像与 Release 都由这个流程负责，仓库里不再有"推送 tag 自动发版"的工作流；
-   手动 `git push origin v1.0.3` 只会创建一个 tag，不会发镜像也不会发 Release。
+   手动 `git push origin v1.0.4` 只会创建一个 tag，不会发镜像也不会发 Release。
    由 `GITHUB_TOKEN` 推送的 tag 不会触发其他 workflow，所以 Release 也由本流程自己创建。
 
 本地自检可用与环境无关的方式复核版本号确实进了产物：
 
 ```bash
-./gradlew -Pproject.version=1.0.3 :server:app:fatJar
-java -jar server/app/build/libs/abdm-server-*-all.jar --print-version   # -> 1.0.3
+./gradlew -Pproject.version=1.0.4 :server:app:fatJar
+java -jar server/app/build/libs/abdm-server-*-all.jar --print-version   # -> 1.0.4
 ```
 
 改动版本号（一次改完 Gradle 版本目录、前端 `package.json`/`package-lock.json`、
@@ -383,10 +385,10 @@ java -jar server/app/build/libs/abdm-server-*-all.jar --print-version   # -> 1.0
 
 ```powershell
 # 先看要改什么，不写文件
-powershell -ExecutionPolicy Bypass -File scripts/set-version.ps1 1.0.3 -DryRun
+powershell -ExecutionPolicy Bypass -File scripts/set-version.ps1 1.0.4 -DryRun
 
 # 真改，并可选提交/打 tag/推送
-powershell -ExecutionPolicy Bypass -File scripts/set-version.ps1 v1.0.3 -Commit -Tag
+powershell -ExecutionPolicy Bypass -File scripts/set-version.ps1 v1.0.4 -Commit -Tag
 ```
 
 ---

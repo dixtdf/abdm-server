@@ -127,8 +127,8 @@ jobs:
       - name: Set up Android SDK for the pinned ABDM bridge
         uses: android-actions/setup-android@v4
         with:
-          # ABDM v1.11.4 compiles against API 37; the SDK package is named 37.0.
-          packages: 'platforms;android-37.0'
+          # ABDM v1.12.0 compiles against API 37.1.
+          packages: 'platforms;android-37.1'
 
       - name: Set up Node 22
         uses: actions/setup-node@v4
@@ -138,7 +138,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
 
       # --- verification ------------------------------------------------------
-      - name: Export AB Download Manager v1.11.4 runtime
+      - name: Export AB Download Manager v1.12.0 runtime
         run: scripts/build-abdm-bridge.sh
 
       - name: Backend build and tests
@@ -279,7 +279,7 @@ jobs:
             ## abdm-server ${{ steps.release.outputs.tag }}
 
             Built from `${{ inputs.ref }}` (`${{ github.sha }}`).
-            Download engine: AB Download Manager v1.11.4.
+            Download engine: AB Download Manager v1.12.0.
 
             Container image (multi-arch, `linux/amd64` + `linux/arm64`):
 

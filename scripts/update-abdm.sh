@@ -3,7 +3,7 @@
 # update-abdm.sh — bump the AB Download Manager submodule to a release tag.
 #
 # Usage:
-#   scripts/update-abdm.sh v1.11.4
+#   scripts/update-abdm.sh v1.12.0
 #
 # What it does:
 #   1. fetches tags inside third_party/ab-download-manager
@@ -32,7 +32,7 @@ if [ -z "${TARGET}" ] || [ "${TARGET}" = "-h" ] || [ "${TARGET}" = "--help" ]; t
   cat <<'USAGE'
 usage: scripts/update-abdm.sh <release-tag>
 
-  v1.11.4                                       a released tag
+  v1.12.0                                       a released tag
 
 After running this:
   scripts/check-abdm.sh                      verify the pin
@@ -45,7 +45,7 @@ USAGE
 fi
 
 [[ "${TARGET}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] ||
-  die "expected a release tag such as v1.11.4; branches and raw commits are not allowed"
+  die "expected a release tag such as v1.12.0; branches and raw commits are not allowed"
 
 command -v git >/dev/null 2>&1 || die "git is not on PATH"
 [ -d "${SUBMODULE_PATH}" ] || die "${SUBMODULE} is missing — the repo owner must register the submodule first"

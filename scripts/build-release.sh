@@ -50,7 +50,7 @@ step "frontend: npm run build"
 [ -d web/dist ] || die "web/dist was not produced"
 
 # --- 2. backend --------------------------------------------------------------
-step "AB Download Manager v1.11.4 bridge"
+step "AB Download Manager v1.12.0 bridge"
 "${REPO_ROOT}/scripts/build-abdm-bridge.sh"
 step "backend: :server:app:shadowJar"
 ./gradlew --no-daemon -Pproject.version="${VERSION}" :server:app:shadowJar

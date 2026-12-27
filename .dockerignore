@@ -46,6 +46,7 @@ docs/
 # The frontend's i18n gate reads the error-code catalogue from docs/api.md inside
 # the image's web stage, so that one file has to survive the filter.
 !docs/api.md
+!docs/ai-download.md
 !docs/upstream.md
 .idea/
 .vscode/

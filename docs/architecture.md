@@ -31,7 +31,7 @@ Vue UI ── REST/WebSocket ── server:web-api ── server:scheduler
 | `web` | Vue UI, i18n and WebSocket consumption |
 
 The adapter is the only module that imports upstream downloader classes. The
-submodule at `third_party/ab-download-manager` is pinned to release `v1.11.4`.
+submodule at `third_party/ab-download-manager` is pinned to release `v1.12.0`.
 `scripts/build-abdm-bridge.sh` exports its desktop runtime as Java 17 JARs to
 ignored `third_party/abdm-dist/`. Gradle checks the exported commit marker
 against `docs/upstream.md` and fails if the bridge is missing or stale. The
