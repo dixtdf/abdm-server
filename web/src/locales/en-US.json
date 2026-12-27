@@ -191,10 +191,12 @@
     "saveFailed": "Could not save the settings."
   },
   "aiPrompt": {
-    "subtitle": "Send the prompt and a direct file URL to your AI to start and track a download.",
-    "address": "Server address",
-    "hint": "Make sure your AI can reach this address. Configure any required token separately.",
-    "copy": "Copy prompt",
+    "subtitle": "Connect an MCP client to discover and control every download operation.",
+    "address": "MCP endpoint",
+    "hint": "The copied document includes tool discovery, downloads, history, directories, settings and live events. Configure any token separately.",
+    "copy": "Copy MCP guide",
+    "copied": "MCP guide copied",
+    "selected": "MCP guide selected. Press Ctrl+C or ⌘C, or touch and hold to copy.",
     "copied": "Prompt copied",
     "selected": "Prompt selected. Press Ctrl+C or ⌘C, or touch and hold to copy."
   },

@@ -48,6 +48,8 @@ docs/
 !docs/api.md
 !docs/ai-download.md
 !docs/ai-download.zh-CN.md
+!docs/mcp.md
+!docs/mcp.zh-CN.md
 !docs/upstream.md
 .idea/
 .vscode/

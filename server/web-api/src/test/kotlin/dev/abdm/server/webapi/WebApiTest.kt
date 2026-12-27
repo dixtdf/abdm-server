@@ -59,11 +59,49 @@ class WebApiTest {
     }
 
     @Test
+    fun `MCP initializes discovers every operation and calls a tool`() = runBlocking {
+        withApi { client ->
+            val initialized = client.post("/api/v1/mcp") {
+                contentType(ContentType.Application.Json)
+                setBody("""{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}""")
+            }
+            assertEquals(HttpStatusCode.OK, initialized.status)
+            assertTrue(initialized.bodyAsText().contains("\"protocolVersion\":\"2025-03-26\""))
+
+            val listed = client.post("/api/v1/mcp") {
+                contentType(ContentType.Application.Json)
+                setBody("""{"jsonrpc":"2.0","id":2,"method":"tools/list"}""")
+            }
+            val tools = listed.bodyAsText()
+            listOf(
+                "create_download", "get_download", "list_downloads", "start_download",
+                "pause_download", "resume_download", "set_download_connections", "delete_download",
+                "list_history", "clear_history", "list_directories", "get_settings", "update_settings",
+                "get_event_stream",
+            ).forEach { name -> assertTrue(tools.contains("\"name\":\"$name\""), tools) }
+
+            val health = client.post("/api/v1/mcp") {
+                contentType(ContentType.Application.Json)
+                setBody("""{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"health","arguments":{}}}""")
+            }
+            assertEquals(HttpStatusCode.OK, health.status)
+            assertTrue(health.bodyAsText().contains("\"status\":\"ok\""), health.bodyAsText())
+            assertTrue(health.bodyAsText().contains("\"isError\":false"), health.bodyAsText())
+        }
+    }
+
+    @Test
     fun `token mode rejects unauthenticated api calls with UNAUTHORIZED`() = runBlocking {
         withApi(authMode = "token", token = "s3cret") { client ->
             val denied = client.get("/api/v1/downloads")
             assertEquals(HttpStatusCode.Unauthorized, denied.status)
             assertTrue(denied.bodyAsText().contains("UNAUTHORIZED"))
+
+            val mcpDenied = client.post("/api/v1/mcp") {
+                contentType(ContentType.Application.Json)
+                setBody("""{"jsonrpc":"2.0","id":1,"method":"tools/list"}""")
+            }
+            assertEquals(HttpStatusCode.Unauthorized, mcpDenied.status)
 
             val allowed = client.get("/api/v1/downloads") {
                 header("Authorization", "Bearer s3cret")

@@ -32,10 +32,10 @@ it('copies the current language and origin without credentials', async () => {
   for (const language of ['zh-CN', 'en-US'] as const) {
     applyLocale(language)
     await nextTick()
-    expect(field.value).toContain(language === 'zh-CN' ? '下载文件' : 'Download a file')
-    expect(field.value).toContain(JSON.stringify({ location: window.location.origin }))
+    expect(field.value).toContain(language === 'zh-CN' ? 'MCP 工具' : 'MCP tools')
+    expect(field.value).toContain(`"url": "${window.location.origin}/api/v1/mcp"`)
     expect(field.value).not.toMatch(/secret|#private/)
-    expect(field.value).toContain('POST {location}/api/v1/downloads')
+    expect(field.value).toContain('/api/v1/mcp')
     await copy()
     expect(writeText).toHaveBeenLastCalledWith(field.value)
   }

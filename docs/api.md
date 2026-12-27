@@ -2,8 +2,10 @@
 
 Base path: `/api/v1`
 
-For AI clients, see the [download quickstart](ai-download.md). The AI prompt page
-uses the current UI language and fills in `location` from the current browser origin.
+For AI clients, use the [MCP tool catalog](mcp.md) at `POST /api/v1/mcp`.
+The AI prompt page uses the current UI language and fills in `location` from the
+current browser origin. The REST download quickstart remains available in
+[ai-download.md](ai-download.md).
 
 This document is the **single source of truth** for the wire format. The Kotlin
 `web-api` module and the Vue frontend both follow it.
@@ -128,6 +130,7 @@ segment has been fetched, so the UI shows `Unknown`).
 | PATCH | `/api/v1/downloads/{id}/connections` | `{ "connections": 64 }` | `Task` |
 | GET | `/api/v1/history?limit=100` | – | `HistoryEntry[]` |
 | DELETE | `/api/v1/history` | – | `204` |
+| POST | `/api/v1/mcp` | JSON-RPC `initialize`, `tools/list` or `tools/call` | MCP JSON-RPC response |
 | WS | `/api/v1/events` | – | event stream, see below |
 
 ### `CreateDownload`

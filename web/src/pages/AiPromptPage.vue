@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import english from '../../../docs/ai-download.md?raw'
-import chinese from '../../../docs/ai-download.zh-CN.md?raw'
+import english from '../../../docs/mcp.md?raw'
+import chinese from '../../../docs/mcp.zh-CN.md?raw'
 import AppButton from '../components/AppButton.vue'
 import IconCopy from '../components/icons/IconCopy.vue'
 import PageHeader from '../components/PageHeader.vue'

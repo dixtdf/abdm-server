@@ -340,4 +340,4 @@ class DownloadServer(private val config: AppConfig) {
 }
 
 /** Version this source tree declares; a release jar overrides it from the manifest. */
-private const val FALLBACK_VERSION = "1.0.5"
+private const val FALLBACK_VERSION = "1.0.6"

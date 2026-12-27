@@ -34,7 +34,7 @@ COPY web/ ./
 # The i18n gate is `node ../scripts/check-i18n.mjs`, and that script reads the
 # error-code catalogue from docs/api.md. The AI prompt page embeds the AI guide.
 COPY scripts/check-i18n.mjs /scripts/check-i18n.mjs
-COPY docs/api.md docs/ai-download.md docs/ai-download.zh-CN.md /docs/
+COPY docs/api.md docs/ai-download.md docs/ai-download.zh-CN.md docs/mcp.md docs/mcp.zh-CN.md /docs/
 
 # i18n:check is the gate that every error code exists in every locale file.
 RUN npm run i18n:check \
