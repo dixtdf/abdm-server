@@ -4,6 +4,7 @@
 {"location":"http://127.0.0.1:6868"}
 ```
 
+Use abdm-server to download the file I provide and track its progress.
 Use `location` as the server origin (scheme, IP or hostname, and port).
 When using the repository example, replace it with the address reachable from
 your client. Loopback works only on the same host or through a local tunnel.

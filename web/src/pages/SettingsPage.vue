@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from 'vue'
-import guideTemplate from '../../../docs/ai-download.md?raw'
+import { computed, onMounted, reactive, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '../components/AppButton.vue'
 import ConnectionStepper from '../components/ConnectionStepper.vue'
@@ -19,21 +18,6 @@ const { t } = useI18n()
 const fmt = useFormat()
 const settings = useSettingsStore()
 const ui = useUiStore()
-
-const guide = guideTemplate.replace('http://127.0.0.1:6868', window.location.origin)
-const guideField = ref<HTMLTextAreaElement>()
-
-async function copyGuide(): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(guide)
-    ui.pushToast({ kind: 'success', key: 'settings.guideCopied' })
-  } catch {
-    // LAN deployments over plain HTTP often lack the Clipboard API.
-    guideField.value?.focus()
-    guideField.value?.select()
-    ui.pushToast({ kind: 'info', key: 'settings.guideSelected' })
-  }
-}
 
 type Draft = Pick<
   ServerSettings,
@@ -270,37 +254,11 @@ function save(): void {
           </div>
         </div>
       </div>
-      <div class="card panel">
-        <header class="panel__header">
-          <h2 class="panel__title">{{ t('settings.aiGuide') }}</h2>
-          <p class="panel__hint">{{ t('settings.aiGuideHint') }}</p>
-        </header>
-        <div class="panel__body">
-          <textarea
-            ref="guideField"
-            class="input mono guide"
-            :aria-label="t('settings.aiGuide')"
-            :value="guide"
-            rows="7"
-            readonly
-          />
-          <AppButton variant="secondary" @click="copyGuide">
-            {{ t('settings.copyGuide') }}
-          </AppButton>
-        </div>
-      </div>
     </template>
   </section>
 </template>
 
 <style scoped>
-.guide {
-  width: 100%;
-  min-height: 10rem;
-  margin-bottom: var(--space-3);
-  resize: vertical;
-}
-
 .panel + .panel {
   margin-top: var(--space-4);
 }

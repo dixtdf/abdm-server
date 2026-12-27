@@ -5,6 +5,7 @@ import { useRoute } from 'vue-router'
 import IconButton from './IconButton.vue'
 import IconClose from './icons/IconClose.vue'
 import IconDownload from './icons/IconDownload.vue'
+import IconFile from './icons/IconFile.vue'
 import IconHistory from './icons/IconHistory.vue'
 import IconInfo from './icons/IconInfo.vue'
 import IconLogo from './icons/IconLogo.vue'
@@ -23,6 +24,7 @@ const items = [
   { to: '/', labelKey: 'nav.downloads', icon: IconDownload },
   { to: '/history', labelKey: 'nav.history', icon: IconHistory },
   { to: '/settings', labelKey: 'nav.settings', icon: IconSettings },
+  { to: '/ai-prompt', labelKey: 'nav.aiPrompt', icon: IconFile },
   { to: '/about', labelKey: 'nav.about', icon: IconInfo },
 ]
 

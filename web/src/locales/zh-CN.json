@@ -20,6 +20,7 @@
     "downloads": "下载",
     "history": "历史",
     "settings": "设置",
+    "aiPrompt": "AI 提示词",
     "about": "关于"
   },
   "ws": {
@@ -178,11 +179,6 @@
     "authModeHint": "只读，通过服务器环境变量配置。",
     "maxConnections": "最大连接数",
     "maxConnectionsHint": "单个下载允许的连接上限。",
-    "aiGuide": "AI 下载接口",
-    "aiGuideHint": "复制给 AI 即可创建和查询下载任务。location 使用当前访问地址，请确认 AI 可访问该地址。令牌需单独配置。",
-    "copyGuide": "复制接口文档",
-    "guideCopied": "已复制接口文档",
-    "guideSelected": "浏览器无法自动复制，请手动复制选中的文档。",
     "preferencesSection": "网页偏好",
     "preferencesSectionHint": "仅保存在当前浏览器。",
     "language": "语言",
@@ -193,6 +189,14 @@
     "unitsHint": "决定大小与速度的显示方式。",
     "save": "保存设置",
     "saveFailed": "保存设置失败。"
+  },
+  "aiPrompt": {
+    "subtitle": "将提示词和文件直链一起发给 AI，即可创建下载任务并查询进度。",
+    "address": "服务器地址",
+    "hint": "请确认 AI 能访问此地址。若启用鉴权，请单独配置令牌。",
+    "copy": "复制提示词",
+    "copied": "已复制提示词",
+    "selected": "已选中提示词，请按 Ctrl+C 或 ⌘C，或长按选择「复制」。"
   },
   "about": {
     "title": "关于",

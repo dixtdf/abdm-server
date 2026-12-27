@@ -20,6 +20,12 @@ const routes: RouteRecordRaw[] = [
     meta: { titleKey: 'nav.settings' },
   },
   {
+    path: '/ai-prompt',
+    name: 'aiPrompt',
+    component: () => import('../pages/AiPromptPage.vue'),
+    meta: { titleKey: 'nav.aiPrompt' },
+  },
+  {
     path: '/about',
     name: 'about',
     component: () => import('../pages/AboutPage.vue'),

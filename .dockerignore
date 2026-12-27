@@ -47,6 +47,7 @@ docs/
 # the image's web stage, so that one file has to survive the filter.
 !docs/api.md
 !docs/ai-download.md
+!docs/ai-download.zh-CN.md
 !docs/upstream.md
 .idea/
 .vscode/

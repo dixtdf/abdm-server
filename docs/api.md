@@ -2,8 +2,8 @@
 
 Base path: `/api/v1`
 
-For AI clients, see the [download quickstart](ai-download.md). Settings in
-the web UI fills in `location` from the current browser origin.
+For AI clients, see the [download quickstart](ai-download.md). The AI prompt page
+uses the current UI language and fills in `location` from the current browser origin.
 
 This document is the **single source of truth** for the wire format. The Kotlin
 `web-api` module and the Vue frontend both follow it.

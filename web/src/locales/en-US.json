@@ -20,6 +20,7 @@
     "downloads": "Downloads",
     "history": "History",
     "settings": "Settings",
+    "aiPrompt": "AI prompt",
     "about": "About"
   },
   "ws": {
@@ -178,11 +179,6 @@
     "authModeHint": "Read only, configured through the server environment.",
     "maxConnections": "Max connections",
     "maxConnectionsHint": "Upper bound for a single download.",
-    "aiGuide": "AI download API",
-    "aiGuideHint": "Share this guide with an AI to create and track downloads. Check that it can reach the current address in location. Configure the token separately.",
-    "copyGuide": "Copy API guide",
-    "guideCopied": "API guide copied",
-    "guideSelected": "Clipboard unavailable. Copy the selected guide manually.",
     "preferencesSection": "Web preferences",
     "preferencesSectionHint": "Stored in this browser only.",
     "language": "Language",
@@ -193,6 +189,14 @@
     "unitsHint": "How sizes and speeds are displayed.",
     "save": "Save settings",
     "saveFailed": "Could not save the settings."
+  },
+  "aiPrompt": {
+    "subtitle": "Send the prompt and a direct file URL to your AI to start and track a download.",
+    "address": "Server address",
+    "hint": "Make sure your AI can reach this address. Configure any required token separately.",
+    "copy": "Copy prompt",
+    "copied": "Prompt copied",
+    "selected": "Prompt selected. Press Ctrl+C or ⌘C, or touch and hold to copy."
   },
   "about": {
     "title": "About",
